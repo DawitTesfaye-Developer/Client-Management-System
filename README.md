@@ -1,74 +1,192 @@
-# React + TypeScript + Vite
+# 🚀 ClientOS — Advanced Client Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> A modern CRM built for speed, clarity, and control.
+> React + TypeScript + Firebase — engineered for real-world client workflows, not toy demos.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ⚙️ Tech Stack
 
-## React Compiler
+* ⚛️ React (Vite)
+* 🟦 TypeScript
+* 🔥 Firebase (Auth + Firestore)
+* 🧭 React Router
+* 🎨 CSS Variables Design System
+* 📊 Recharts
+* 🧠 Modular Service Architecture
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧱 Architecture Overview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+ClientOS is structured with a clean separation of concerns:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* **UI Layer** → `components/`, `pages/`
+* **State Layer** → `context/`
+* **Data Layer** → `lib/`
+* **Types Layer** → `types/`
+* **Routing Layer** → `App.tsx`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+> No chaos. No coupling hell. Just predictable flow.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── App.tsx
+├── main.tsx
+├── index.css
+│
+├── components/
+│   ├── Sidebar.tsx
+│   ├── StatusBadge.tsx
+│   ├── LoadingSpinner.tsx
+│   ├── Skeleton.tsx
+│   └── ErrorBoundary.tsx
+│
+├── context/
+│   └── AuthContext.tsx
+│
+├── pages/
+│   ├── Login.tsx
+│   ├── Dashboard.tsx
+│   ├── Clients.tsx
+│   ├── Pipeline.tsx
+│   ├── Invoices.tsx
+│   ├── Followups.tsx
+│   └── Analytics.tsx
+│
+├── lib/
+│   ├── firebase.ts
+│   ├── clientService.ts
+│   ├── invoiceService.ts
+│   └── followupService.ts
+│
+└── types/
+    └── index.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ✨ Core Features
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 🔐 Authentication
+
+* Email/password login
+* Google OAuth login
+* Persistent session handling
+
+### 👥 Client Management
+
+* CRUD operations
+* Search & filtering
+* Tags & status tracking
+
+### 🧭 Pipeline (Kanban)
+
+* Drag & drop workflow stages
+* Visual deal tracking
+
+### 🧾 Invoices
+
+* Line-item based billing
+* Payment status tracking
+
+### 📌 Follow-ups
+
+* Priority system
+* Overdue detection
+* Task scheduling
+
+### 📊 Analytics
+
+* Revenue metrics
+* Client insights
+* Charts & KPIs
+
+---
+
+## 🗄️ Firestore Structure
+
 ```
-# Client-Management-System
+users/{uid}
+clients/{id}
+invoices/{id}
+followups/{id}
+```
+
+Simple. Scalable. Production-ready.
+
+---
+
+## 🎨 Design System
+
+Powered by CSS variables:
+
+```css
+--accent
+--bg-base
+--bg-surface
+--text-primary
+--text-secondary
+```
+
+> Fully themeable without touching components.
+
+---
+
+## 🚀 Setup
+
+### Install dependencies
+
+```bash
+npm install
+npm install react-router-dom
+```
+
+### Run project
+
+```bash
+npm run dev
+```
+
+---
+
+## 🔐 Firebase Note
+
+Ensure:
+
+* Firebase config is correctly set in `src/lib/firebase.ts`
+* Firestore rules are deployed
+
+---
+
+## 🧠 Philosophy
+
+This system is built with one principle:
+
+> “Structure beats complexity every time.”
+
+No shortcuts. No messy coupling. Just scalable engineering.
+
+---
+
+## 🚧 Future Upgrades
+
+* Multi-tenant SaaS support
+* Role-based access control
+* Stripe billing integration
+* Real-time updates (WebSockets)
+* Mobile PWA version
+* Audit logging system
+
+---
+
+## 🧭 Closing Thought
+
+Built like old-school engineering discipline:
+clean layers, strict boundaries, predictable behavior.
+
+Modern stack. Traditional mindset. Forward vision.
